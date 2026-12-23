@@ -100,3 +100,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  footer{margin-top:40px;padding:22px 18px}
 }
 @media(max-width:390px){.value-points{gap:15px}.value-points b{font-size:8px}.brand-promise{display:none}}
+
+/* Show the complete glove inside its thumbnail */
+.thumb-gloves{background-size:255% 340%;background-position:50% 100%;background-color:#fff}
