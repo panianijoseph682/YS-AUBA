@@ -1,7 +1,7 @@
 const search=document.querySelector("#search");const rows=[...document.querySelectorAll("#plan-table tbody tr")];const empty=document.querySelector("#empty");search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const match=(row.dataset.search||row.textContent).toLowerCase().includes(q);row.hidden=!match;if(match)visible++;});empty.hidden=visible!==0;});document.querySelector("#year").textContent=new Date().getFullYear();
 
 const plans=[
-{name:"YS-AUBA Armband",amount:100,rate:1.98,cycle:3,bonus:30,commission:15,points:0},
+{name:"YS AUBA PHONE ARMBAND",amount:100,rate:1.98,cycle:3,bonus:30,commission:15,points:0},
 {name:"YS - Gloves",amount:100,rate:1.05,cycle:5,bonus:10,commission:7,points:1},
 {name:"YS - Glasses",amount:320,rate:1.09,cycle:10,bonus:35,commission:22.4,points:1},
 {name:"YS - Helmet",amount:700,rate:.94,cycle:15,bonus:60,commission:49,points:3},
