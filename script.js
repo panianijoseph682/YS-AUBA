@@ -30,8 +30,29 @@ function updateCalculator(){
  const today=parseLocalDate(dateInputValue(new Date()));
  const days=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
  const status=days>0?`${days} calendar day(s) from today until the estimated end date.`:days===0?"The estimated end date is today.":`The estimated end date was ${Math.abs(days)} calendar day(s) ago.`;
- setText("calc-start-label",dateFmt.format(start));setText("calc-cycle",`${plan.cycle} calendar days`);setText("calc-end-label",dateFmt.format(end));setText("calc-weekday",new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(end));setText("calc-status",status);
+ setText("calc-start-label",dateFmt.format(start));setText("calc-cycle",`${plan.cycle} calendar days`);setText("calc-end-label",dateFmt.format(end));setText("calc-weekday",new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(end));setText("calc-status",status);renderProjectCalendar(start,end,plan.cycle);
  setText("result-product",plan.name);setText("result-quantity",String(quantity));setText("result-investment",money(principal));setText("result-bonus",money(bonus));setText("result-profit",money(profit));setText("result-income",money(income));setText("result-commission",money(plan.commission*quantity));setText("result-points",String(plan.points*quantity));setText("result-gross",money(gross));setText("result-fee",money(fee));setText("result-net",money(net));
  setText("fee-help",feeSelect.value==="yes"?"When included, the 5% fee is deducted from the projected gross total return.":"The projected amount is shown without deducting the illustrative 5% withdrawal fee.");
 }
+let calendarMonth=null;
+function renderProjectCalendar(start,end,cycle){
+ if(calendarMonth===null)calendarMonth=new Date(start.getFullYear(),start.getMonth(),1);
+ const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth(),firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate();
+ setText("calendar-month-label",new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric"}).format(calendarMonth));
+ const grid=document.querySelector("#calendar-grid");grid.innerHTML="";
+ for(let i=0;i<firstDay;i++){const blank=document.createElement("div");blank.className="calendar-cell empty";blank.setAttribute("aria-hidden","true");grid.appendChild(blank);}
+ for(let day=1;day<=daysInMonth;day++){
+  const date=new Date(year,month,day,12),cell=document.createElement("div");cell.className="calendar-cell";
+  const t=Date.UTC(year,month,day),s=Date.UTC(start.getFullYear(),start.getMonth(),start.getDate()),e=Date.UTC(end.getFullYear(),end.getMonth(),end.getDate());
+  if(t>s&&t<e)cell.classList.add("in-cycle");
+  if(t===s)cell.classList.add("is-start");
+  if(t===e)cell.classList.add("is-end");
+  const number=document.createElement("span");number.textContent=day;cell.appendChild(number);
+  if(t===s||t===e){const tag=document.createElement("small");tag.textContent=t===s&&t===e?"START / END":t===s?"START":"END";cell.appendChild(tag);}
+  cell.setAttribute("role","gridcell");cell.setAttribute("aria-label",dateFmt.format(date)+(t===s?" project start":t===e?" estimated end":""));grid.appendChild(cell);
+ }
+ setText("calendar-start-detail",dateFmt.format(start));setText("calendar-end-detail",dateFmt.format(end));setText("calendar-cycle-detail",cycle+" calendar days");
+}
+document.querySelector("#calendar-prev").addEventListener("click",()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);const plan=plans[Number(productSelect.value)]||plans[0],s=parseLocalDate(startInput.value),e=new Date(s);e.setDate(e.getDate()+plan.cycle);renderProjectCalendar(s,e,plan.cycle);});
+document.querySelector("#calendar-next").addEventListener("click",()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);const plan=plans[Number(productSelect.value)]||plans[0],s=parseLocalDate(startInput.value),e=new Date(s);e.setDate(e.getDate()+plan.cycle);renderProjectCalendar(s,e,plan.cycle);});
 [productSelect,quantityInput,startInput,feeSelect].forEach(el=>el.addEventListener("change",updateCalculator));quantityInput.addEventListener("input",updateCalculator);updateCalculator();
