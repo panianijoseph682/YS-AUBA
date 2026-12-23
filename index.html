@@ -78,7 +78,48 @@
       <div class="table-foot"><span><i></i> Product details as shown in the source graphic</span><span>Scroll horizontally to view all columns on small screens</span></div>
     </section>
 
-    <section class="notes-section" id="how-it-works">
+
+    <section class="calculator-section" id="calculator">
+      <div class="calculator-heading">
+        <span class="kicker">PLAN ESTIMATOR</span>
+        <h2>Calculate your plan</h2>
+        <p>Choose a listed product and quantity to estimate the figures shown in the plan.</p>
+      </div>
+      <div class="calculator-card">
+        <div class="calculator-controls">
+          <label for="calc-product">Choose a product</label>
+          <select id="calc-product">
+            <option value="0">New User Gift Pack — $100</option>
+            <option value="1">YS - Gloves — $100</option>
+            <option value="2">YS - Glasses — $320</option>
+            <option value="3">YS - Helmet — $700</option>
+            <option value="4">YS - Bike Computer — $900</option>
+            <option value="5">YS - Heart Rate Strap — $1,550</option>
+            <option value="6">YS - Action Camera — $2,200</option>
+            <option value="7">YS - Shared Power Bank — $4,000</option>
+            <option value="8">YS - Shared Wheelchair — $7,500</option>
+            <option value="9">YS - Shared Massage Chair — $12,000</option>
+            <option value="10">YS - Shared EV Charging Pile — $16,400</option>
+            <option value="11">YS - Shared Car — $28,700</option>
+          </select>
+          <label for="calc-quantity">Number of units</label>
+          <input id="calc-quantity" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric">
+          <div class="calc-plan-facts" id="calc-plan-facts">Cycle: 3 days · Listed amount: $100</div>
+          <p class="calc-disclaimer">Estimates use the figures transcribed from the supplied plan graphic. They are not verified or guaranteed.</p>
+        </div>
+        <div class="calculator-results" aria-live="polite">
+          <div class="calc-result primary"><span>Estimated payout after 5% withdrawal fee</span><strong id="calc-net">$119.64</strong></div>
+          <div class="calc-result"><span>Total purchase amount</span><strong id="calc-principal">$100.00</strong></div>
+          <div class="calc-result"><span>Listed total return before fee</span><strong id="calc-gross">$125.94</strong></div>
+          <div class="calc-result"><span>Estimated withdrawal fee (5%)</span><strong id="calc-fee">$6.30</strong></div>
+          <div class="calc-result"><span>Listed income before fee</span><strong id="calc-income">$25.94</strong></div>
+          <div class="calc-result"><span>Average income per day</span><strong id="calc-daily">$8.65</strong></div>
+          <div class="calc-result"><span>30-day equivalent (not a forecast)</span><strong id="calc-monthly">$259.40</strong></div>
+          <div class="calc-result"><span>365-day equivalent (not a forecast)</span><strong id="calc-yearly">$3,154.03</strong></div>
+        </div>
+      </div>
+    </section>
+\n    <section class="notes-section" id="how-it-works">
       <div class="notes-title"><span>✦</span><div><small>PLEASE READ</small><h2>YS-AUBA Mall project notes</h2></div><span>✦</span></div>
       <div class="notes-grid">
         <article class="note"><span>01</span><p>To ensure the continuous operation and development of the mall platform, a <b>5% platform operation service fee</b> will be charged on the withdrawal amount when users withdraw funds.</p></article>
