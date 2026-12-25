@@ -1,7 +1,7 @@
 const search=document.querySelector("#search");const rows=[...document.querySelectorAll("#plan-table tbody tr")];const empty=document.querySelector("#empty");search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const match=(row.dataset.search||row.textContent).toLowerCase().includes(q);row.hidden=!match;if(match)visible++;});empty.hidden=visible!==0;});document.querySelector("#year").textContent=new Date().getFullYear();
 
 const plans=[
-{name:"YS AUBA PHONE ARMBAND",amount:100,rate:1.98,cycle:3,bonus:30,commission:15,points:0},
+{name:"YS-AUBA Multi-Sport Watch",amount:560,rate:3.04,cycle:12,bonus:20,commission:39,points:0,totalReturn:784,currency:"USDT"},
 {name:"YS - Gloves",amount:100,rate:1.05,cycle:5,bonus:10,commission:7,points:1},
 {name:"YS - Glasses",amount:320,rate:1.09,cycle:10,bonus:35,commission:22.4,points:1},
 {name:"YS - Helmet",amount:700,rate:.94,cycle:15,bonus:60,commission:49,points:3},
@@ -25,13 +25,13 @@ function updateCalculator(){
  const plan=plans[Number(productSelect.value)]||plans[0],quantity=Math.max(1,Math.min(1000,Math.floor(Number(quantityInput.value)||1)));
  quantityInput.value=quantity;
  const start=parseLocalDate(startInput.value||dateInputValue(new Date())),end=new Date(start);end.setDate(end.getDate()+plan.cycle);
- const principal=plan.amount*quantity,bonus=plan.bonus*quantity,profit=plan.amount*(plan.rate/100)*plan.cycle*quantity;
- const income=bonus+profit,gross=principal+income,fee=feeSelect.value==="yes"?gross*.05:0,net=gross-fee;
+ const principal=plan.amount*quantity,bonus=plan.bonus*quantity,profit=(plan.totalReturn-plan.amount-plan.bonus)*quantity;
+ const income=bonus+profit,gross=(plan.totalReturn|| (principal+income/quantity))*quantity,fee=feeSelect.value==="yes"?gross*.05:0,net=gross-fee;
  const today=parseLocalDate(dateInputValue(new Date()));
  const days=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()))/86400000);
  const status=days>0?`${days} calendar day(s) from today until the estimated end date.`:days===0?"The estimated end date is today.":`The estimated end date was ${Math.abs(days)} calendar day(s) ago.`;
  setText("calc-start-label",dateFmt.format(start));setText("calc-cycle",`${plan.cycle} calendar days`);setText("calc-end-label",dateFmt.format(end));setText("calc-weekday",new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(end));setText("calc-status",status);renderProjectCalendar(start,end,plan.cycle);
- setText("result-product",plan.name);setText("result-quantity",String(quantity));setText("result-investment",money(principal));setText("result-bonus",money(bonus));setText("result-profit",money(profit));setText("result-income",money(income));setText("result-commission",money(plan.commission*quantity));setText("result-points",String(plan.points*quantity));setText("result-gross",money(gross));setText("result-fee",money(fee));setText("result-net",money(net));
+ setText("result-product",plan.name);setText("result-quantity",String(quantity));setText("result-investment",`${plan.currency||"USD"} ${principal.toFixed(2)}`);setText("result-bonus",`${plan.currency||"USD"} ${bonus.toFixed(2)}`);setText("result-profit",`${plan.currency||"USD"} ${profit.toFixed(2)}`);setText("result-income",`${plan.currency||"USD"} ${income.toFixed(2)}`);setText("result-commission",`${plan.currency||"USD"} ${(plan.commission*quantity).toFixed(2)}`);setText("result-points",String(plan.points*quantity));setText("result-gross",`${plan.currency||"USD"} ${gross.toFixed(2)}`);setText("result-fee",`${plan.currency||"USD"} ${fee.toFixed(2)}`);setText("result-net",`${plan.currency||"USD"} ${net.toFixed(2)}`);
  setText("fee-help",feeSelect.value==="yes"?"When included, the 5% fee is deducted from the projected gross total return.":"The projected amount is shown without deducting the illustrative 5% withdrawal fee.");
 }
 let calendarMonth=null;
